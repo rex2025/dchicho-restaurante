@@ -1,0 +1,262 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: rgb(255, 255, 255);
+    color: white;
+    min-height: 100vh;
+}
+
+html, body {
+    overflow-x: hidden;
+    width: 100%;
+}
+/*....... HEADER .............*/
+
+nav {
+    align-items: center;
+    background-color: rgb(110, 158, 37);
+    padding: 1.5rem 2rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+
+.nav-conteiner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo {
+    color: aliceblue;
+    font-weight: bold;
+    font-size: 2rem;
+    text-decoration: none;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 3rem;
+    transition: all 0.3s ease;
+    font-size: 2rem;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: 400;
+    transition: all 0.2s;
+}
+
+.nav-links a:hover {
+    opacity: 0.8;
+    transform: translateY(-2px);
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: white;
+    cursor: pointer;
+}
+
+@media (max-width: 1050px){
+    .nav-links {
+        gap: 1rem;
+    }
+}
+@media (max-width: 668px) {
+
+    .conteiner-img {
+        max-width: 350px; /* más pequeño en móvil */
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    .conteiner {
+        padding: 0 1rem;
+    }
+
+    .conteiner p {
+        font-size: 0.9rem;
+        margin-bottom: 20px;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: rgb(110, 158, 37);
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem 0;
+        font-size: 1.5rem;
+        clip-path: circle(10px at 90% -10%);
+        pointer-events: none;
+        z-index: 20;
+    }
+
+    .nav-links.active {
+        clip-path: circle(900px at 90% -10%);
+        pointer-events: all;
+    }
+
+    .nav-links li {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: all 0.3s ease;
+    }
+
+    .nav-links.active li {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .nav-links li:nth-child(1) {
+        transition-delay: 0.1s;
+    }
+
+    .nav-links li:nth-child(2) {
+        transition-delay: 0.2s;
+    }
+
+    .nav-links li:nth-child(3) {
+        transition-delay: 0.3s;
+    }
+    .nav-links li:nth-child(4) {
+        transition-delay: 0.4s;
+    }
+
+}
+
+
+.conteiner-img {
+    width: 100%;
+    max-width: 450px; /* limita el tamaño del logo */
+    height: auto;
+}
+
+/*........main primera cara.........*/
+
+.main {
+    height: 100vh;
+    box-sizing: border-box;
+    background-image: url(../img/grupo.jpeg);
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    align-items: center; /* agrega esto */
+    justify-content: center; /* y esto */
+    flex: 1;
+}
+
+.opacidad {
+    height: 100vh;
+    width: 100%;
+    background-color: rgba(4, 4, 4, 0.6);
+    position: absolute;
+}
+
+.conteiner {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    max-width: 700px;
+    margin: auto;
+    padding: 0 1rem; /* agrega padding para que el texto no se corte en móvil */
+}
+
+.conteiner p {
+    text-wrap: pretty;
+    margin-bottom: 0;
+}
+
+h1{
+    margin: 0;
+    font-size: clamp(1.5rem, 6vw, 3.6rem);
+    text-wrap: balance;
+}
+
+
+/*-------footer------*/
+footer {
+    background-color: rgb(110, 158, 37);
+    text-align: center;
+    padding: 1rem;
+    font-size: 0.85rem;
+}
+
+/*---carucel-----*/
+
+/* Carrusel */
+.splide {
+    max-width: 700px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.splide__slide img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.splide__slide {
+    padding: 0 0.3rem;
+}
+
+.splide__arrows .splide__arrow {
+    background-color: rgb(110, 158, 37);
+    opacity: 1;
+}
+
+.splide__arrows .splide__arrow svg {
+    fill: white;
+}
+
+.splide__pagination__page.is-active {
+    background-color: rgb(110, 158, 37);
+}
+
+/*... boton,,,,*/
+
+.btn-carta {
+    display: inline-block;
+    background-color: rgb(110, 158, 37);
+    color: white;
+    text-decoration: none;
+    padding: 0.8rem 2rem;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    margin-top: 1rem;
+    display: block;
+    width: fit-content;
+    margin: 1rem auto;
+}
+
+.btn-carta:hover {
+    background-color: rgb(90, 130, 30);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
